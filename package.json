@@ -5,7 +5,16 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "wechat:init": "node scripts/wechat.mjs init",
+    "wechat:doctor": "node scripts/wechat.mjs doctor",
+    "wechat:build": "node scripts/wechat.mjs build",
+    "wechat:check": "node scripts/wechat.mjs check",
+    "wechat:open": "node scripts/wechat.mjs open",
+    "wechat:preview": "node scripts/wechat.mjs preview",
+    "wechat:upload": "node scripts/wechat.mjs upload"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20.12"
+  }
 }

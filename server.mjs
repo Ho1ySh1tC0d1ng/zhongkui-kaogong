@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'};
-const allowed = new Set(['index.html','styles.css','app.js','domain.js','content.js']);
+const allowed = new Set(['index.html','styles.css','app.js','domain.js','content.js','memory-ui.js']);
 http.createServer(async (req,res) => {
   const name = new URL(req.url,'http://localhost').pathname.slice(1) || 'index.html';
   if (!allowed.has(name)) { res.writeHead(404); res.end('Not found'); return; }
