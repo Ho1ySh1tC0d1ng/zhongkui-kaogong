@@ -20,8 +20,11 @@ export function toCommonJS(source){
   new Function('require','module',result);
   return result;
 }
-export function build(config,{demo=false}={}){
-  if(!demo)requireAppId(config);
+export function build(config,{demo=false,testAccount=false}={}){
+  if(demo&&testAccount)throw Error('离线包与测试号构建不能同时使用。');
+  const output=path.join(root,testAccount?'dist/wechat-test':'dist/wechat');
+  const appid=testAccount?config.WECHAT_TEST_APP_ID:config.WECHAT_APP_ID;
+  if(!demo)requireAppId({WECHAT_APP_ID:appid});
   fs.mkdirSync(output,{recursive:true});
   fs.rmSync(path.join(output,'preview.jpg'),{force:true});
   // Only this owned generated tree is replaced. Never copy the project root or .env.
@@ -29,12 +32,12 @@ export function build(config,{demo=false}={}){
   fs.cpSync(path.join(root,'miniprogram'),path.join(output,'miniprogram'),{recursive:true});
   fs.mkdirSync(path.join(output,'miniprogram/shared'),{recursive:true});
   for(const file of ['domain.js','content.js'])fs.writeFileSync(path.join(output,'miniprogram/shared',file),toCommonJS(fs.readFileSync(path.join(root,file),'utf8')));
-  fs.writeFileSync(path.join(output,'project.config.json'),JSON.stringify({description:'钟馗考公 · 主动回忆与间隔复习',projectname:'zhongkui-kaogong',compileType:'miniprogram',miniprogramRoot:'miniprogram/',appid:demo?'':config.WECHAT_APP_ID,setting:{urlCheck:true,es6:true,enhance:true,minified:true,minifyWXML:true,minifyWXSS:true}},null,2));
-  fs.writeFileSync(path.join(output,'BUILD.json'),JSON.stringify({mode:demo?'offline-check':'release-candidate',createdAt:new Date().toISOString(),version:JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version},null,2));
+  fs.writeFileSync(path.join(output,'project.config.json'),JSON.stringify({description:'钟馗考公 · 主动回忆与间隔复习',projectname:testAccount?'zhongkui-kaogong-test':'zhongkui-kaogong',compileType:'miniprogram',miniprogramRoot:'miniprogram/',appid:demo?'':appid,setting:{urlCheck:true,es6:true,enhance:true,minified:true,minifyWXML:true,minifyWXSS:true}},null,2));
+  fs.writeFileSync(path.join(output,'BUILD.json'),JSON.stringify({mode:demo?'offline-check':testAccount?'test-account':'release-candidate',createdAt:new Date().toISOString(),version:JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version},null,2));
   return output;
 }
 export function checkArtifact(directory=output){
-  const all=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else all.push(p);}}walk(directory);
+  const all=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(dir===directory&&['project.private.config.json','preview.jpg'].includes(e.name))continue;if(e.isDirectory())walk(p);else all.push(p);}}walk(directory);
   for(const file of all){
     const rel=path.relative(directory,file);
     if(!/^(project\.config\.json|BUILD\.json|miniprogram\/(app\.(js|json|wxss)|sitemap\.json|shared\/(domain|content)\.js|pages\/index\/index\.(js|json|wxml|wxss)))$/.test(rel))throw Error('产物含未授权文件：'+rel);
@@ -54,15 +57,16 @@ async function main(){
     fs.chmodSync(path.join(root,'.env'),0o600);
     console.log('.env 已就绪（保留已有内容，权限 0600）。');return;
   }
-  const config=readConfig();
+  const config=readConfig(),testAccount=process.argv.includes('--test-account');
+  if(testAccount&&!['build','check'].includes(command))throw Error('--test-account 仅可用于 build/check，测试工程不可走正式上传命令。');
   if(command==='doctor'){
     const valid=/^wx[0-9a-f]{16}$/.test(config.WECHAT_APP_ID||'');
     const ignored=spawnSync('git',['check-ignore','--quiet','.env'],{cwd:root}).status===0;
     console.log(JSON.stringify({envExists:fs.existsSync(path.join(root,'.env')),envIgnored:ignored,appIdConfigured:valid,devtoolsAvailable:Boolean(cliPath(config)),ciPrivateKeyConfigured:Boolean(config.WECHAT_UPLOAD_PRIVATE_KEY),next:valid?'构建并使用开发者工具真机预览':'登录微信公众平台，获取小程序 AppID 后填入 .env'},null,2));
     if(!ignored)process.exitCode=1;return;
   }
-  if(command==='build'){build(config,{demo});console.log('已构建 dist/wechat；'+(demo?'离线检查包，不可上传。':'待开发者工具编译与真机验证。'));console.log('产物检查通过：'+checkArtifact()+' 个文件。');return;}
-  if(command==='check'){console.log('产物检查通过：'+checkArtifact()+' 个文件。');return;}
+  if(command==='build'){const directory=build(config,{demo,testAccount});console.log('已构建 '+(testAccount?'dist/wechat-test（测试号，不可正式发布）':'dist/wechat')+'；'+(demo?'离线检查包，不可上传。':'待开发者工具编译与真机验证。'));console.log('产物检查通过：'+checkArtifact(directory)+' 个文件。');return;}
+  if(command==='check'){console.log('产物检查通过：'+checkArtifact(testAccount?path.join(root,'dist/wechat-test'):output)+' 个文件。');return;}
   if(command==='open'){
     requireAppId(config);const cli=cliPath(config);if(!cli)throw Error('未发现微信开发者工具，请从官方页面安装并填写 WECHAT_DEVTOOLS_CLI。');
     build(config);checkArtifact();const r=spawnSync(cli,['open','--project',output],{stdio:'inherit'});if(r.status!==0)throw Error('开发者工具打开失败，请检查工具登录与安全设置。');return;

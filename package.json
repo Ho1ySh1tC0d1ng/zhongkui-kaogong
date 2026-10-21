@@ -12,7 +12,8 @@
     "wechat:check": "node scripts/wechat.mjs check",
     "wechat:open": "node scripts/wechat.mjs open",
     "wechat:preview": "node scripts/wechat.mjs preview",
-    "wechat:upload": "node scripts/wechat.mjs upload"
+    "wechat:upload": "node scripts/wechat.mjs upload",
+    "wechat:build:test": "node scripts/wechat.mjs build --test-account"
   },
   "engines": {
     "node": ">=20.12"
