@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {loadGame} from './game-loader.mjs';
 const base=new URL('../minigame/',import.meta.url).pathname;
-const {createPomodoro}=loadGame(base+'runtime/pomodoro.js');const {lines}=loadGame(base+'ui/scroll-sheet.js');const {hit}=loadGame(base+'ui/hit-regions.js');const {pages}=loadGame(base+'scenes/pages.js');
+const {createPomodoro}=loadGame(base+'runtime/pomodoro.js');const {lines,leafColor}=loadGame(base+'ui/scroll-sheet.js');const {hit}=loadGame(base+'ui/hit-regions.js');const {pages}=loadGame(base+'scenes/pages.js');
 test('番茄钟仅前台学习计时，切后台不虚增，休息可继续而不必等待广告',()=>{
  let now=0;const t=createPomodoro(()=>now,1000);t.learning(true);now=400;t.visibility(false);now=5000;assert.equal(t.tick().elapsed,400);t.visibility(true);now=5600;assert.equal(t.tick().ready,true);t.restart();assert.equal(t.tick().ready,false);t.learning(false);now=7000;assert.equal(t.tick().elapsed,0);
 });
@@ -24,3 +24,5 @@ test('书笺交互按需提交到真实动画帧，重绘会合并而非只改�
  await new Promise(r=>setImmediate(r));frames.shift()();frames.shift()();
  const before=calls.length;handlers.start({touches:[{clientX:350,clientY:770}]});handlers.end({changedTouches:[{clientX:350,clientY:770}]});assert.ok(frames.length);assert.equal(calls.length,before);frames.shift()();assert.ok(calls.length>before);
 });
+
+test('叶色连续反映独立正确比例，辅助中性',()=>{assert.equal(leafColor(null),'#AFAC94');assert.notEqual(leafColor(0),leafColor(50));assert.notEqual(leafColor(50),leafColor(100));assert.equal(leafColor(-1),leafColor(0));});

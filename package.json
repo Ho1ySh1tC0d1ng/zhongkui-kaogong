@@ -23,7 +23,14 @@
     "exams:serve": "node scripts/exams-server.mjs --local",
     "exams:draft": "node scripts/exams-draft.mjs",
     "test:exams": "node --test tests/exams-*.test.mjs",
-    "test:exams:mutations": "node scripts/exams-mutations.mjs"
+    "test:exams:mutations": "node scripts/exams-mutations.mjs",
+    "minigame:build": "node scripts/minigame.mjs build",
+    "minigame:build:local": "node scripts/minigame.mjs build --local-test",
+    "minigame:check": "node scripts/minigame.mjs check",
+    "minigame:fixture": "node scripts/minigame-fixture.mjs --isolated-test",
+    "test:minigame": "node --test tests/minigame-*.test.mjs",
+    "test:minigame:mutations": "node scripts/minigame-mutations.mjs",
+    "test:wechat:minigame": "node tests/wechat-minigame-flow.mjs"
   },
   "engines": {
     "node": ">=20.12"

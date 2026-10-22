@@ -20,7 +20,7 @@ async function tap(type,fields={}){
   s=await snapshot();const r=s.regions.find(r=>r.action.type===type&&Object.entries(fields).every(([k,v])=>r.action[k]===v));
   if(r){await call('automation_game_action',{action:'tap',x:r.x+r.w/2,y:r.y+r.h/2});
    const server=['start','submit','next','learn','teach','finish','bank','review','fortune','wish','draw','equip','resume'].includes(type);
-   for(let check=0;check<8;check++){const after=await snapshot();if(after.notice&&!after.pending)throw Error('UI_NOTICE '+after.notice);if(!server||after.view.revision>s.view.revision)return after;await new Promise(r=>setTimeout(r,150));}
+   for(let check=0;check<8;check++){const after=await snapshot();if(!server||after.view.revision>s.view.revision)return after;if(after.notice&&!after.pending)throw Error('UI_NOTICE '+after.notice);await new Promise(r=>setTimeout(r,150));}
    throw Error('UI_RESULT_TIMEOUT '+type);}
   const x=s.width/2;await call('automation_game_action',{action:'touchstart',x,y:s.height-180});await call('automation_game_action',{action:'touchmove',x,y:230});await call('automation_game_action',{action:'touchend',x,y:230});
  }

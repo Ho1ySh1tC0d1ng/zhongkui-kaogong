@@ -8,7 +8,7 @@ test('案例对比和渐隐要求点击判断，不能连点下一步当掌握�
  assert.throws(()=>act(s,'next'),/TEACHING_REQUIRED/);
  s=act(s,'next',{choice:'b'});assert.equal(view(s,c,ctx).task.phase,'compare');assert.equal(view(s,c,ctx).task.teachingFeedback.passed,false);
  s=act(s,'next',{choice:'a'});assert.equal(view(s,c,ctx).task.phase,'fade');
- s=act(s,'next',{choice:'a'});assert.equal(view(s,c,ctx).task.phase,'question');assert.equal(view(s,c,ctx).task.kind,'learning');
+ s=act(s,'next',{choice:'a'});assert.equal(view(s,c,ctx).task.phase,'question');assert.equal(view(s,c,ctx).task.kind,'learning');assert.deepEqual(s.books[c.bookId].teachingEvents.map(e=>e.passed),[false,true,true]);
  s=act(s,'answer',{answers:[{id:view(s,c,ctx).task.itemId,answer:'a'}]});assert.equal(s.books[c.bookId].facts.at(-1).qualified,false);assert.equal(s.books[c.bookId].review.pending,0);
 });
 test('下一日过期任务可归档后续学，旧设备不能接着写',()=>{

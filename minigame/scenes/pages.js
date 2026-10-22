@@ -51,7 +51,7 @@ function pages(scene,v,ui){
    }
    blocks.push(button('深度讲解 · 示例→对比→渐隐',{type:'learn'}));
    if(t.kind==='review'&&!t.repairResult?.every(r=>r.passed)&&t.feedback?.some(r=>!r.passed))blocks.push(button('依原文纠错 · 只补原槽基础奖',{type:'repair'}));
-   blocks.push(button('穿插其他知识 · 回书斋',{type:'finish'}),button('收赏离场 · 保存已得',{type:'bank'}));
+   blocks.push(button('穿插其他知识 · 回书斋',t.phase==='done'?{type:'scene',scene:'room'}:{type:'finish'}),button('收赏离场 · 保存已得',{type:'bank'}));
   }
  }
  if(scene==='tree'){
@@ -69,6 +69,7 @@ function pages(scene,v,ui){
   blocks.push(text('我的书笺',{size:25}),text(v.adfree?'已拥有有效免广告权益':'免费试学 · 当前无真实付费入口'),text('番茄钟默认开启，仅计算前台学习时间；休息和广告失败都不会影响答题。'),button(ui.timerPaused?'恢复番茄钟':'暂停番茄钟',{type:'timer'}),button('抽一支吉签',{type:'fortune'}));
   if(v.fortune)blocks.push(text(v.fortune.rank,{size:28,tone:'red'}),text(v.fortune.message));
   blocks.push(text('长期验证 · 未见变式记录',{size:22}),text('7／28天抽检与普通复习分开记录。辅助结果不计独立正确率；模拟日期只用于流程测试。'));
+  for(const [probe,title] of [['probe7','7天'],['probe28','28天']]){const all=(v.assessments||[]).filter(a=>a.probe===probe),independent=all.filter(a=>!a.assisted);blocks.push(text(title+'：独立样本 '+independent.length+'，'+(independent.length?'正确率 '+Math.round(independent.filter(a=>a.qualified).length/independent.length*100)+'%':'尚无独立结果'),{tone:'muted'}));}
   for(const a of v.assessments||[])blocks.push(text(a.day+' · '+a.conceptId+' · '+(a.qualified?'独立通过':a.assisted?'辅助完成':'尚未通过')));
   if(!v.assessments?.length)blocks.push(text('尚无长期抽检结果。学习后将按服务端日期安排。',{tone:'muted'}));
   blocks.push(text('当前连接：'+v.scope+' · '+v.cloud,{tone:'muted'}));

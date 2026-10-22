@@ -1,6 +1,6 @@
 const {createTransport}=require('./transport.js');
 const {createPomodoro}=require('./pomodoro.js');
-const {colors,lines,rounded}=require('../ui/scroll-sheet.js');
+const {colors,lines,rounded,leafColor}=require('../ui/scroll-sheet.js');
 const {hit}=require('../ui/hit-regions.js');
 const {pages,titles}=require('../scenes/pages.js');
 const errors={NETWORK_UNKNOWN:'网络结果未知，原请求已保留，请重试核实。',PENDING_COMMAND:'上一份书笺尚待确认，请先重试。',INTERLEAVE_REQUIRED:'请先穿插完成另外两个知识点，再回来用新题检验。',NO_UNSEEN_TASK:'本知识点的新题已用完，请按到期日温故。',ACTIVE_TASK:'还有一张未完成书笺，请先续学。',NOT_DUE:'今天尚无到期复习。',INCOMPLETE:'请完成每题结论与要求的依据，再提交。',DEVICE_TAKEN_OVER:'另一设备已接续，本端暂停写入；可明确接管。',REVISION_CONFLICT:'进度已变化，已重新读取，请检查后再答。',TASK_EXPIRED:'已跨日，请先归档旧书笺。',CLOUD_CONNECTION_FAILED:'云连接尚未通过，稍后重试。',CLOUD_UNAVAILABLE:'当前运行时云能力不可用。',INSUFFICIENT:'铜钱不足，先去研习积累吧。'};
@@ -38,7 +38,7 @@ function start(wx,config){
     const rootX=w/2;ctx.strokeStyle='#856A4C';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(rootX,y+150);ctx.lineTo(rootX,y+22);ctx.stroke();
     const branches=view.branches.slice(0,6);for(const [i,branch] of branches.entries()){
      const bx=i%2?rootX+75:rootX-75,by=y+26+i*19;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(rootX,by+20);ctx.lineTo(bx,by);ctx.stroke();
-     for(const [j,leaf] of branch.leaves.slice(0,6).entries()){const x=bx+(j%3-1)*17,ly=by-Math.floor(j/3)*15;ctx.fillStyle=leaf.green===null?'#AFAC94':leaf.green>=60?colors.green:'#A88550';ctx.beginPath();ctx.ellipse(x,ly,9,5,-0.6,0,Math.PI*2);ctx.fill();}
+     for(const [j,leaf] of branch.leaves.slice(0,6).entries()){const x=bx+(j%3-1)*17,ly=by-Math.floor(j/3)*15;ctx.fillStyle=leafColor(leaf.green);ctx.beginPath();ctx.ellipse(x,ly,9,5,-0.6,0,Math.PI*2);ctx.fill();if(leaf.scar){ctx.strokeStyle=colors.red;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-3,ly-3);ctx.lineTo(x+3,ly+3);ctx.stroke();}}
     }y+=178;
    }
    if(b.kind==='button'){
