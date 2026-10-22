@@ -19,7 +19,11 @@
     "pilot:content": "node scripts/content-pilot.mjs",
     "test:pilot": "node --test tests/pilot-*.test.mjs",
     "test:mutations": "node scripts/pilot-mutations.mjs",
-    "test:wechat:pilot": "node tests/wechat-pilot-flow.mjs"
+    "test:wechat:pilot": "node tests/wechat-pilot-flow.mjs",
+    "exams:serve": "node scripts/exams-server.mjs --local",
+    "exams:draft": "node scripts/exams-draft.mjs",
+    "test:exams": "node --test tests/exams-*.test.mjs",
+    "test:exams:mutations": "node scripts/exams-mutations.mjs"
   },
   "engines": {
     "node": ">=20.12"

@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {sources,validate,approve,hash,publicItem} from '../exams/content.mjs';
+const c=JSON.parse(fs.readFileSync(new URL('../content/exams-v2/chapter-draft.json',import.meta.url)));
+const registry=[structuredClone(c.source)];
+test('内容契约：18题、3知识点及未见7/28天题池完备',()=>{assert.deepEqual(validate(c,registry),[]);assert.equal(c.items.length,18);assert.equal(c.concepts.length,3);});
+test('来源与自报hash同时篡改仍拒绝，来源快照需独立核验',()=>{const bad=structuredClone(c);bad.source.quote='伪造';bad.generation.inputHash=hash('伪造');assert.ok(validate(bad,registry).some(e=>e.code==='SOURCE_SNAPSHOT'));assert.throws(()=>sources('/not-existing'));});
+test('非法格式、引用、容量和题池泄漏逐项定位',()=>{for(const mutate of [x=>x.items[0].answer='absent',x=>x.items[0].conceptId='absent',x=>x.items[0].unexpected=true,x=>x.items[1].lineage=x.items[0].lineage,x=>x.items[4].prompt=x.items[0].prompt,x=>x.items.splice(4,1)]){const bad=structuredClone(c);mutate(bad);const errors=validate(bad,registry);assert.ok(errors.length);assert.ok(errors.every(e=>e.path.startsWith('/')));}});
+test('审核绑定内容指纹，实质修改必须升级题与概念版本且保留奖励谱系',()=>{assert.throws(()=>approve(c,{registry,expectedHash:'old',reviewer:'test'}),/REVIEW_STALE/);const receipt=approve(c,{registry,expectedHash:hash(c),reviewer:'test-fixture-only'});assert.equal(receipt.hash,hash(c));const next=structuredClone(c);next.revision++;next.items[0].answer='b';assert.throws(()=>approve(next,{registry,previous:c,expectedHash:hash(next),reviewer:'test'}),/ITEM_VERSION_REQUIRED/);next.items[0].revision++;assert.throws(()=>approve(next,{registry,previous:c,expectedHash:hash(next),reviewer:'test'}),/SEMANTIC_VERSION_REQUIRED/);next.concepts[0].semanticRevision++;assert.equal(approve(next,{registry,previous:c,expectedHash:hash(next),reviewer:'test'}).hash,hash(next));});
+test('学员提交前拿不到答案、依据答案、关键步骤和解析',()=>{for(const q of c.items){const view=publicItem(q);for(const k of ['answer','reasonAnswer','steps','explanation','acceptedAnswers'])assert.equal(k in view,false);}});
+test('畸形JSON结构返回字段错误而非崩溃',()=>{for(const bad of [null,[],{schemaVersion:2,concepts:[null],items:[null]}, {...c,concepts:[null]}, {...c,items:[null]}])assert.ok(validate(bad,registry).length);});
+test('教学材料或可信来源改变需要概念语义版本',()=>{const next=structuredClone(c);next.revision++;next.concepts[0].example+='改动适用规则';assert.throws(()=>approve(next,{registry,previous:c,expectedHash:hash(next),reviewer:'test'}),/SEMANTIC_VERSION_REQUIRED/);});
+test('免费提示也必须点击后才下发，避免默默泄漏答案且仍计独立',()=>{assert.equal(publicItem(c.items[0]).hint,undefined);});

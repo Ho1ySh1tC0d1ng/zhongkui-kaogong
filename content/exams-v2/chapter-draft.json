@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 2,
+  "id": "criminal-penalties",
+  "bookId": "national-civil-aptitude",
+  "title": "刑罚分类与适用边界",
+  "revision": 1,
+  "source": {
+    "id": "samr.criminal-law.32-34",
+    "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_890f1333b6284c3cbb225c3cd2647c4b.html",
+    "issuer": "国家市场监督管理总局（法条转载）",
+    "retrievedAt": "2026-10-22T01:46:46.758Z",
+    "rawHash": "a4c5d67b21138b211b09ae13d82227b4dda93c6148a92690064a8df2e01830f7",
+    "quote": "第三十二条 刑罚分为主刑和附加刑。 第三十三条 主刑的种类如下： （一）管制； （二）拘役； （三）有期徒刑； （四）无期徒刑； （五）死刑。 第三十四条 附加刑的种类如下： （一）罚金； （二）剥夺政治权利； （三）没收财产。 附加刑也可以独立适用。",
+    "locator": "第三十二条至第三十四条，至第三十五条前",
+    "useStatus": "internal_review"
+  },
+  "generation": {
+    "kind": "session-ai-draft",
+    "inputHash": "a3edcd6e5bc1e8d1b46a84ef62aece883986523bee7e8198424efb44baad8f25",
+    "status": "draft"
+  },
+  "concepts": [
+    {
+      "id": "classification",
+      "title": "刑罚的两分",
+      "semanticRevision": 1,
+      "example": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "comparison": "主刑和附加刑不是“刑罚”和“行政处罚”的区别。",
+      "fade": "先判断是否刑罚，再区分主刑或附加刑。",
+      "exercises": {
+        "compare": {
+          "prompt": "管制与罚金的共同点与区别，哪项表述正确？",
+          "options": [
+            {
+              "id": "a",
+              "text": "同属刑罚，前者主刑、后者附加刑"
+            },
+            {
+              "id": "b",
+              "text": "一个是刑罚，一个是行政处罚"
+            }
+          ],
+          "answer": "a"
+        },
+        "fade": {
+          "prompt": "将刑罚分类图补完整，应选择哪张书签？",
+          "options": [
+            {
+              "id": "a",
+              "text": "主刑＋附加刑"
+            },
+            {
+              "id": "b",
+              "text": "只有主刑"
+            }
+          ],
+          "answer": "a"
+        }
+      }
+    },
+    {
+      "id": "principal",
+      "title": "主刑的种类",
+      "semanticRevision": 1,
+      "example": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "comparison": "拘役属于主刑；罚金属于附加刑。名称短长不是判断条件。",
+      "fade": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "exercises": {
+        "compare": {
+          "prompt": "拘役与罚金应分别放入哪一栏？",
+          "options": [
+            {
+              "id": "a",
+              "text": "拘役为主刑，罚金为附加刑"
+            },
+            {
+              "id": "b",
+              "text": "两者均为主刑"
+            }
+          ],
+          "answer": "a"
+        },
+        "fade": {
+          "prompt": "管制属于哪一栏？",
+          "options": [
+            {
+              "id": "a",
+              "text": "主刑"
+            },
+            {
+              "id": "b",
+              "text": "附加刑"
+            }
+          ],
+          "answer": "a"
+        }
+      }
+    },
+    {
+      "id": "additional",
+      "title": "附加刑及独立适用",
+      "semanticRevision": 1,
+      "example": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "comparison": "“附加”不等于“必须附随主刑”。罚金与罚款不同。",
+      "fade": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "exercises": {
+        "compare": {
+          "prompt": "“罚金是附加刑，所以不能独立适用”是否成立？",
+          "options": [
+            {
+              "id": "a",
+              "text": "不成立，附加刑也可以独立适用"
+            },
+            {
+              "id": "b",
+              "text": "成立，必须附随主刑"
+            }
+          ],
+          "answer": "a"
+        },
+        "fade": {
+          "prompt": "没收财产属于哪一栏？",
+          "options": [
+            {
+              "id": "a",
+              "text": "附加刑"
+            },
+            {
+              "id": "b",
+              "text": "主刑"
+            }
+          ],
+          "answer": "a"
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "classification.0",
+      "lineage": "classification.0",
+      "revision": 1,
+      "conceptId": "classification",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "diagnostic",
+      "prompt": "刑法第三十二条将刑罚分为哪两类？",
+      "options": [
+        {
+          "id": "a",
+          "text": "主刑和附加刑"
+        },
+        {
+          "id": "b",
+          "text": "行政处罚和刑罚"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "hint": "先判断是否刑罚，再区分主刑或附加刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十二条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "classification.1",
+      "lineage": "classification.1",
+      "revision": 1,
+      "conceptId": "classification",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "training",
+      "prompt": "把主刑与附加刑并列称作刑罚的两类，是否正确？",
+      "options": [
+        {
+          "id": "b",
+          "text": "错误"
+        },
+        {
+          "id": "a",
+          "text": "正确"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "hint": "先判断是否刑罚，再区分主刑或附加刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十二条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "classification.2",
+      "lineage": "classification.2",
+      "revision": 1,
+      "conceptId": "classification",
+      "kind": "single",
+      "policy": "answer_and_reason",
+      "purpose": "training",
+      "prompt": "刑罚分类树的第一层应写什么？",
+      "options": [
+        {
+          "id": "a",
+          "text": "主刑／附加刑"
+        },
+        {
+          "id": "b",
+          "text": "轻罪／重罪"
+        }
+      ],
+      "answer": "a",
+      "reasons": [
+        {
+          "id": "rule",
+          "text": "依据该条文的分类和适用条件"
+        },
+        {
+          "id": "name",
+          "text": "仅凭名称字面猜测"
+        }
+      ],
+      "reasonAnswer": "rule",
+      "explanation": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "hint": "先判断是否刑罚，再区分主刑或附加刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十二条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "classification.3",
+      "lineage": "classification.3",
+      "revision": 1,
+      "conceptId": "classification",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "training",
+      "prompt": "“主刑”和“附加刑”之间是什么关系？",
+      "options": [
+        {
+          "id": "b",
+          "text": "刑罚与行政处罚"
+        },
+        {
+          "id": "a",
+          "text": "刑罚的两种分类"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "hint": "先判断是否刑罚，再区分主刑或附加刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十二条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "classification.4",
+      "lineage": "classification.4",
+      "revision": 1,
+      "conceptId": "classification",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "probe7",
+      "prompt": "某学习卡将刑罚只列为主刑，应如何补全？",
+      "options": [
+        {
+          "id": "a",
+          "text": "补入附加刑"
+        },
+        {
+          "id": "b",
+          "text": "无需补全"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "hint": "先判断是否刑罚，再区分主刑或附加刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十二条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "classification.5",
+      "lineage": "classification.5",
+      "revision": 1,
+      "conceptId": "classification",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "probe28",
+      "prompt": "为刑罚分类图选一个完整标题。",
+      "options": [
+        {
+          "id": "b",
+          "text": "只有主刑"
+        },
+        {
+          "id": "a",
+          "text": "主刑及附加刑"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制与罚金都属于刑罚，但分属主刑与附加刑。",
+      "hint": "先判断是否刑罚，再区分主刑或附加刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十二条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "principal.0",
+      "lineage": "principal.0",
+      "revision": 1,
+      "conceptId": "principal",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "diagnostic",
+      "prompt": "以下哪一项属于主刑？",
+      "options": [
+        {
+          "id": "a",
+          "text": "拘役"
+        },
+        {
+          "id": "b",
+          "text": "罚金"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "hint": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十三条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "principal.1",
+      "lineage": "principal.1",
+      "revision": 1,
+      "conceptId": "principal",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "training",
+      "prompt": "判处有期徒刑，其刑罚类别是？",
+      "options": [
+        {
+          "id": "b",
+          "text": "附加刑"
+        },
+        {
+          "id": "a",
+          "text": "主刑"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "hint": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十三条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "principal.2",
+      "lineage": "principal.2",
+      "revision": 1,
+      "conceptId": "principal",
+      "kind": "single",
+      "policy": "answer_and_reason",
+      "purpose": "training",
+      "prompt": "把“管制”归入哪一栏？",
+      "options": [
+        {
+          "id": "a",
+          "text": "主刑"
+        },
+        {
+          "id": "b",
+          "text": "附加刑"
+        }
+      ],
+      "answer": "a",
+      "reasons": [
+        {
+          "id": "rule",
+          "text": "依据该条文的分类和适用条件"
+        },
+        {
+          "id": "name",
+          "text": "仅凭名称字面猜测"
+        }
+      ],
+      "reasonAnswer": "rule",
+      "explanation": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "hint": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十三条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "principal.3",
+      "lineage": "principal.3",
+      "revision": 1,
+      "conceptId": "principal",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "training",
+      "prompt": "下列哪张卡应放入主刑书页？",
+      "options": [
+        {
+          "id": "b",
+          "text": "没收财产"
+        },
+        {
+          "id": "a",
+          "text": "无期徒刑"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "hint": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十三条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "principal.4",
+      "lineage": "principal.4",
+      "revision": 1,
+      "conceptId": "principal",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "probe7",
+      "prompt": "第三十三条列举的主刑包括哪项？",
+      "options": [
+        {
+          "id": "a",
+          "text": "死刑"
+        },
+        {
+          "id": "b",
+          "text": "剥夺政治权利"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "hint": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十三条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "principal.5",
+      "lineage": "principal.5",
+      "revision": 1,
+      "conceptId": "principal",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "probe28",
+      "prompt": "拘役与剥夺政治权利中，主刑是哪项？",
+      "options": [
+        {
+          "id": "b",
+          "text": "剥夺政治权利"
+        },
+        {
+          "id": "a",
+          "text": "拘役"
+        }
+      ],
+      "answer": "a",
+      "explanation": "管制、拘役、有期徒刑、无期徒刑、死刑属于主刑。",
+      "hint": "用第三十三条逐项核对，勿把罚金放入主刑。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十三条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "additional.0",
+      "lineage": "additional.0",
+      "revision": 1,
+      "conceptId": "additional",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "diagnostic",
+      "prompt": "附加刑是否可以独立适用？",
+      "options": [
+        {
+          "id": "a",
+          "text": "可以"
+        },
+        {
+          "id": "b",
+          "text": "不可以"
+        }
+      ],
+      "answer": "a",
+      "explanation": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "hint": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十四条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "additional.1",
+      "lineage": "additional.1",
+      "revision": 1,
+      "conceptId": "additional",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "training",
+      "prompt": "以下哪项是刑法列明的附加刑？",
+      "options": [
+        {
+          "id": "b",
+          "text": "拘役"
+        },
+        {
+          "id": "a",
+          "text": "罚金"
+        }
+      ],
+      "answer": "a",
+      "explanation": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "hint": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十四条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "additional.2",
+      "lineage": "additional.2",
+      "revision": 1,
+      "conceptId": "additional",
+      "kind": "single",
+      "policy": "answer_and_reason",
+      "purpose": "training",
+      "prompt": "“附加刑只能附随主刑”这一说法如何判断？",
+      "options": [
+        {
+          "id": "a",
+          "text": "错误"
+        },
+        {
+          "id": "b",
+          "text": "正确"
+        }
+      ],
+      "answer": "a",
+      "reasons": [
+        {
+          "id": "rule",
+          "text": "依据该条文的分类和适用条件"
+        },
+        {
+          "id": "name",
+          "text": "仅凭名称字面猜测"
+        }
+      ],
+      "reasonAnswer": "rule",
+      "explanation": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "hint": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十四条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "additional.3",
+      "lineage": "additional.3",
+      "revision": 1,
+      "conceptId": "additional",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "training",
+      "prompt": "某人把没收财产归为主刑，应移到哪栏？",
+      "options": [
+        {
+          "id": "b",
+          "text": "主刑"
+        },
+        {
+          "id": "a",
+          "text": "附加刑"
+        }
+      ],
+      "answer": "a",
+      "explanation": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "hint": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十四条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "additional.4",
+      "lineage": "additional.4",
+      "revision": 1,
+      "conceptId": "additional",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "probe7",
+      "prompt": "不附随主刑时，附加刑能否适用？",
+      "options": [
+        {
+          "id": "a",
+          "text": "可以独立适用"
+        },
+        {
+          "id": "b",
+          "text": "一律不得适用"
+        }
+      ],
+      "answer": "a",
+      "explanation": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "hint": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十四条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "additional.5",
+      "lineage": "additional.5",
+      "revision": 1,
+      "conceptId": "additional",
+      "kind": "single",
+      "policy": "answer_only",
+      "purpose": "probe28",
+      "prompt": "剥夺政治权利属于哪一类刑罚？",
+      "options": [
+        {
+          "id": "b",
+          "text": "主刑"
+        },
+        {
+          "id": "a",
+          "text": "附加刑"
+        }
+      ],
+      "answer": "a",
+      "explanation": "罚金、剥夺政治权利、没收财产是附加刑；附加刑也可以独立适用。",
+      "hint": "先识别第三十四条清单，再核对“也可以独立适用”。",
+      "sourceId": "samr.criminal-law.32-34",
+      "sourceLocator": "第三十四条",
+      "categories": [
+        "central",
+        "local",
+        "enforcement"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "classification-group",
+      "material": "请依照刑法第三十二至三十四条，对三张刑罚学习卡分别作出判断。",
+      "itemIds": [
+        "classification.1",
+        "principal.1",
+        "additional.1"
+      ]
+    }
+  ],
+  "trial": true,
+  "categories": [
+    "central",
+    "local",
+    "enforcement"
+  ]
+}

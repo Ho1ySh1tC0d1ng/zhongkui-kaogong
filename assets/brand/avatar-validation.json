@@ -1,0 +1,13 @@
+{
+  "asset": "assets/brand/zhongkui-avatar-144.png",
+  "format": "PNG",
+  "width": 144,
+  "height": 144,
+  "bytes": 34620,
+  "limitBytes": 2000000,
+  "sha256": "ddfdf21b64f6bd4a74a90c547eef7a6835b473db990734eb4273d6172c7f441c",
+  "technicalCheck": "passed",
+  "visualCheck": "已打开最终144像素文件目检：人物与书卷可辨，无文字、水印、政治标志或色情内容；不代表平台审核结果。",
+  "generation": "内置imagegen原创生成；sips仅作144像素尺寸适配。",
+  "checkedOn": "2026-10-22"
+}
