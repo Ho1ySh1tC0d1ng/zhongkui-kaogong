@@ -193,3 +193,9 @@ D0 是本轮实验开始日。7 天队列与 28 天队列各自都包含新、�
 6. Pan, S. C., & Rickard, T. C. (2018). Transfer of test-enhanced learning: Meta-analytic review and synthesis. *Psychological Bulletin, 144*(7), 710–756. [doi:10.1037/bul0000151](https://doi.org/10.1037/bul0000151)。支持另测迁移，不能把记住原题等同通用应用能力。
 7. Soderstrom, N. C., & Bjork, R. A. (2015). Learning Versus Performance: An Integrative Review. *Perspectives on Psychological Science, 10*(2), 176–199. [doi:10.1177/1745691615569000](https://doi.org/10.1177/1745691615569000)。支持区分练习期表现与持久学习。
 8. Crowley, R., Alderman, E., Javadi, A.-H., & Tamminen, J. (2024). A systematic and meta-analytic review of the impact of sleep restriction on memory formation. *Neuroscience & Biobehavioral Reviews, 167*, 105929. [doi:10.1016/j.neubiorev.2024.105929](https://doi.org/10.1016/j.neubiorev.2024.105929)。说明限制睡眠对记忆形成的代价，不提供个人最优睡眠时长处方。
+
+## 小程序低输入适配（2026-10-21）
+
+小程序按已确认的低输入方案执行：不强制等待；先尝试回想，再点击结论与依据；两项提交后统一反馈，系统按答案键记录错误步骤并安排补练，不要求每题写回忆或纠错。默想不能由停留时间确认，点击辨析也不等同于生成式回忆。复杂概念的完整解释仍可作为自愿深化练习，但不作为小程序日常必填项。
+
+默认长期验证改为正常复习中的少量未见变式抽检，7/28 天停练留出改为自愿开启。两类指标分别解释，不能把持续复习后的表现称为停止学习后的保持率。旧文字回忆与自评记录归档，不混入新版答案键成绩。具体状态、排期、题池与边界见 [实现说明](low-input-memory-prototype.md)。

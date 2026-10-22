@@ -8,6 +8,8 @@
 
 ## 本地运行
 
+新增单知识点联网竖切：见[实际运行与验收说明](docs/pilot-delivery.md)。运行`npm run pilot:serve`，先在本机审核页本人确认内容，再从测试号小程序首页的新入口体验国风书笺学习。此入口使用明确标记的本机联调身份，尚非正式微信云端登录；原三关与原记录保留。
+
 需要 Node.js 20.12 或更新版本，无需安装依赖：
 
 ~~~sh
@@ -28,7 +30,7 @@ npm test
 bash /Users/guandata/Documents/work_space/codex-agent-helper/scripts/with-node.sh node server.mjs
 ~~~
 
-### 体验路径
+### 网页体验路径（文字回忆版）
 
 1. 从地图进入第一关，阅读知识符；先写下回忆和答前信心，再揭晓选项。
 2. 尝试答错或使用提示：需对照要点自评、填写纠错，稍后会回流补练。
@@ -47,7 +49,17 @@ bash /Users/guandata/Documents/work_space/codex-agent-helper/scripts/with-node.s
 
 已补充原生小程序入口与本地发布脚本，复用网页的学习调度逻辑。运行 `npm run wechat:init`、`npm run wechat:doctor`；离线产物检查用 `npm run wechat:build -- --demo`。真实 AppID 与可选上传密钥只放根目录 `.env`，已被 Git 忽略。
 
-完整流程、账号填写边界、工具安装、真机验收、体验版、送审和正式发布见 [微信小程序发布手册](docs/wechat-release.md)。当前尚未微信端编译、真机验证或上线。
+完整流程、账号填写边界、工具安装、真机验收、体验版、送审和正式发布见 [微信小程序发布手册](docs/wechat-release.md)。小程序测试号已用于微信编译和模拟器验收；详见 [微信端验收记录](docs/wechat-simulator-test-report.md)。正式 AppID 当前被微信识别为小游戏，正式发布前需换为小程序 AppID；尚未真机验收或上线。
+
+### 小程序低输入体验路径
+
+1. 导入并打开 `dist/wechat-test/`（`npm run wechat:build:test`），阅读知识卡后开始。
+2. 不限时尝试回想，点击结论和依据；两项提交后才统一反馈，不必打字或自评分。
+3. “没想起”可直接学习；错误会回流补练，隔日合格再推进间隔。
+4. “长期验证”默认少量未见变式抽检，正常复习不中断；7/28 天留出需展开并主动确认。
+5. 记录中分开呈现双项判分、跨日首答、抽检与留出结果，可确认后导出。
+
+见 [低输入交互实现说明](docs/low-input-memory-prototype.md) 与 [微信端验收记录](docs/wechat-simulator-test-report.md)。网页文字版与小程序低输入版分别保存记录，点击辨析不能等同于自由回忆。
 
 ## 首版概要
 
@@ -60,6 +72,8 @@ bash /Users/guandata/Documents/work_space/codex-agent-helper/scripts/with-node.s
 - 推荐团队：开发 1 人、内容产品 1 人，配合兼职专业审核。
 
 ## 文档入口
+
+2026-10-21 新设计基线已完成访谈：全部内容免费、一次买断仅永久免广告、首次登录、在线学习与内容缓存、示例／对比／渐隐教学。详见 [学习系统设计](docs/design/learning-system-v1.md)、[数据自动化与校验](docs/design/content-pipeline-v1.md)、[测试与实施任务](docs/design/verification-and-backlog-v1.md)、[国风书笺视觉稿](docs/design/ui-study-v1.html)。这些是待实现设计，不代表当前原型已有云同步、支付或广告；下列旧规划中冲突的收费等假设以新基线为准。
 
 | 文档 | 内容 |
 | --- | --- |

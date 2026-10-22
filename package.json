@@ -13,7 +13,13 @@
     "wechat:open": "node scripts/wechat.mjs open",
     "wechat:preview": "node scripts/wechat.mjs preview",
     "wechat:upload": "node scripts/wechat.mjs upload",
-    "wechat:build:test": "node scripts/wechat.mjs build --test-account"
+    "wechat:build:test": "node scripts/wechat.mjs build --test-account",
+    "test:wechat": "node tests/wechat-learning-flow.mjs",
+    "pilot:serve": "node scripts/pilot-server.mjs --local",
+    "pilot:content": "node scripts/content-pilot.mjs",
+    "test:pilot": "node --test tests/pilot-*.test.mjs",
+    "test:mutations": "node scripts/pilot-mutations.mjs",
+    "test:wechat:pilot": "node tests/wechat-pilot-flow.mjs"
   },
   "engines": {
     "node": ">=20.12"

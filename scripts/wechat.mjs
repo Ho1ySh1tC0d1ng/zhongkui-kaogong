@@ -6,12 +6,12 @@ import {parseEnv} from 'node:util';
 import {spawnSync} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(root,'dist/wechat');
-const template='# 微信公众平台填写；不要填写微信密码、验证码或 AppSecret。\nWECHAT_APP_ID=\n# 可选：微信开发者工具 CLI 的绝对路径\nWECHAT_DEVTOOLS_CLI=\n# 可选：仅使用 CI 预览/上传时填写；双引号内用 \\n 表示 PEM 换行\nWECHAT_UPLOAD_PRIVATE_KEY=\n';
+const template='# 微信公众平台填写；不要填写微信密码、验证码或 AppSecret。\nWECHAT_APP_ID=\n# 可选：独立的小程序测试号\nWECHAT_TEST_APP_ID=\n# 可选：微信开发者工具 CLI 的绝对路径\nWECHAT_DEVTOOLS_CLI=\n# 可选：仅使用 CI 预览/上传时填写；双引号内用 \\n 表示 PEM 换行\nWECHAT_UPLOAD_PRIVATE_KEY=\n';
 export function readConfig(base=root){
   const file=path.join(base,'.env');
   return fs.existsSync(file)?parseEnv(fs.readFileSync(file,'utf8')):{};
 }
-export function requireAppId(config){if(!/^wx[0-9a-f]{16}$/.test(config.WECHAT_APP_ID||''))throw Error('请在项目根目录 .env 填写有效的 WECHAT_APP_ID。');}
+export function requireAppId(config,key='WECHAT_APP_ID'){if(!/^wx[0-9a-f]{16}$/.test(config[key]||''))throw Error('请在项目根目录 .env 填写有效的 '+key+'。');}
 export function toCommonJS(source){
   const names=[...source.matchAll(/export (?:const|function) (\w+)/g)].map(m=>m[1]);
   const body=source.replace(/^import \{([^}]+)\} from '(\.\/\w+\.js)';/gm,'const {$1}=require(\'$2\');').replace(/export (?=(?:const|function) )/g,'');
@@ -24,15 +24,15 @@ export function build(config,{demo=false,testAccount=false}={}){
   if(demo&&testAccount)throw Error('离线包与测试号构建不能同时使用。');
   const output=path.join(root,testAccount?'dist/wechat-test':'dist/wechat');
   const appid=testAccount?config.WECHAT_TEST_APP_ID:config.WECHAT_APP_ID;
-  if(!demo)requireAppId({WECHAT_APP_ID:appid});
+  if(!demo)requireAppId(config,testAccount?'WECHAT_TEST_APP_ID':'WECHAT_APP_ID');
   fs.mkdirSync(output,{recursive:true});
   fs.rmSync(path.join(output,'preview.jpg'),{force:true});
   // Only this owned generated tree is replaced. Never copy the project root or .env.
   fs.rmSync(path.join(output,'miniprogram'),{recursive:true,force:true});
   fs.cpSync(path.join(root,'miniprogram'),path.join(output,'miniprogram'),{recursive:true});
   fs.mkdirSync(path.join(output,'miniprogram/shared'),{recursive:true});
-  for(const file of ['domain.js','content.js'])fs.writeFileSync(path.join(output,'miniprogram/shared',file),toCommonJS(fs.readFileSync(path.join(root,file),'utf8')));
-  fs.writeFileSync(path.join(output,'project.config.json'),JSON.stringify({description:'钟馗考公 · 主动回忆与间隔复习',projectname:testAccount?'zhongkui-kaogong-test':'zhongkui-kaogong',compileType:'miniprogram',miniprogramRoot:'miniprogram/',appid:demo?'':appid,setting:{urlCheck:true,es6:true,enhance:true,minified:true,minifyWXML:true,minifyWXSS:true}},null,2));
+  for(const file of ['domain.js','content.js','click_domain.js','click_content.js'])fs.writeFileSync(path.join(output,'miniprogram/shared',file),toCommonJS(fs.readFileSync(path.join(root,file),'utf8')));
+  fs.writeFileSync(path.join(output,'project.config.json'),JSON.stringify({description:'钟馗考公 · 主动回忆与间隔复习',projectname:testAccount?'zhongkui-kaogong-test':'zhongkui-kaogong',compileType:'miniprogram',miniprogramRoot:'miniprogram/',appid:demo?'':appid,setting:{urlCheck:!testAccount,es6:true,enhance:true,minified:true,minifyWXML:true,minifyWXSS:true}},null,2));
   fs.writeFileSync(path.join(output,'BUILD.json'),JSON.stringify({mode:demo?'offline-check':testAccount?'test-account':'release-candidate',createdAt:new Date().toISOString(),version:JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version},null,2));
   return output;
 }
@@ -40,7 +40,7 @@ export function checkArtifact(directory=output){
   const all=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(dir===directory&&['project.private.config.json','preview.jpg'].includes(e.name))continue;if(e.isDirectory())walk(p);else all.push(p);}}walk(directory);
   for(const file of all){
     const rel=path.relative(directory,file);
-    if(!/^(project\.config\.json|BUILD\.json|miniprogram\/(app\.(js|json|wxss)|sitemap\.json|shared\/(domain|content)\.js|pages\/index\/index\.(js|json|wxml|wxss)))$/.test(rel))throw Error('产物含未授权文件：'+rel);
+    if(!/^(project\.config\.json|BUILD\.json|miniprogram\/(app\.(js|json|wxss)|sitemap\.json|shared\/(domain|content|click_domain|click_content)\.js|pages\/(index\/index|pilot\/pilot)\.(js|json|wxml|wxss)|assets\/zhongkui\.svg))$/.test(rel))throw Error('产物含未授权文件：'+rel);
     if(file.endsWith('.json'))JSON.parse(fs.readFileSync(file,'utf8'));
     if(file.endsWith('.js'))new Function('require','module','App','Page','wx',fs.readFileSync(file,'utf8'));
     if(/-----BEGIN .*PRIVATE KEY-----/.test(fs.readFileSync(file,'utf8')))throw Error('产物检测到私钥，停止。');

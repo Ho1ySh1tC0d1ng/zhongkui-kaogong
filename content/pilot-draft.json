@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "id": "law.p3.pilot",
+  "revision": 1,
+  "semanticRevision": 1,
+  "status": "draft",
+  "conceptId": "p3",
+  "neutralTitle": "附加刑适用条件",
+  "source": {
+    "id": "samr.criminal-law.article34",
+    "issuer": "国家市场监督管理总局（法条转载）",
+    "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_890f1333b6284c3cbb225c3cd2647c4b.html",
+    "title": "中华人民共和国刑法 · 第三十四条",
+    "retrievedAt": "2026-10-21T14:27:54.251Z",
+    "rawSha256": "a4c5d67b21138b211b09ae13d82227b4dda93c6148a92690064a8df2e01830f7",
+    "quote": "第三十四条 附加刑的种类如下： （一）罚金； （二）剥夺政治权利； （三）没收财产。 附加刑也可以独立适用。",
+    "quoteSha256": "575b62a4da271fb45837d0836a2edcbb53ae4671b34d2fe5cf77581db3e9ac92",
+    "locator": "第三十四条，至第三十五条前",
+    "useStatus": "internal_review",
+    "scope": "仅解释第34条一般规则，不据此判断具体案件量刑或推断其他条款现行状态"
+  },
+  "generation": {
+    "kind": "assistant-session",
+    "producer": "Codex当前会话AI",
+    "generatedAt": "2026-10-21",
+    "inputQuoteSha256": "575b62a4da271fb45837d0836a2edcbb53ae4671b34d2fe5cf77581db3e9ac92",
+    "promptVersion": "article34-v1",
+    "note": "本次AI会话依据已实际获取的官方法条生成，未声称调用独立模型API；内容待本人审核。"
+  },
+  "materials": {
+    "example": {
+      "facts": "学习卡把罚金、剥夺政治权利、没收财产列为附加刑，并断言它们都不能独立适用。",
+      "condition": "区分刑种名称与法条允许的适用方式，不根据名称作绝对推断。",
+      "rule": "刑法第三十四条在列举附加刑后，明确附加刑也可以独立适用。",
+      "conclusion": "应改正“都不能独立适用”；但不据此断言任意案件都能单处任意附加刑。"
+    },
+    "comparisons": [
+      {
+        "id": "shared",
+        "left": "甲笔记将罚金列为附加刑。",
+        "right": "乙笔记将没收财产列为附加刑。",
+        "question": "两者讨论一般适用方式时，共同应查什么？",
+        "options": [
+          {
+            "id": "rule",
+            "text": "第34条规定的适用规则"
+          },
+          {
+            "id": "word",
+            "text": "“金”或“财产”的字面含义"
+          }
+        ],
+        "answer": "rule",
+        "explanation": "两者均为第34条列举的附加刑；一般适用方式要查法条。"
+      },
+      {
+        "id": "boundary",
+        "left": "甲说：法律允许附加刑独立适用。",
+        "right": "乙说：附加刑在任何具体案件中都能随意独立适用。",
+        "question": "乙比甲多作了什么推断？",
+        "options": [
+          {
+            "id": "scope",
+            "text": "把一般允许扩大成任何案件都无条件允许"
+          },
+          {
+            "id": "same",
+            "text": "没有区别，完全相同"
+          }
+        ],
+        "answer": "scope",
+        "explanation": "一般规则不取消具体案件的法定条件。"
+      }
+    ],
+    "fades": [
+      {
+        "id": "condition",
+        "prompt": "应根据哪项判断附加刑是否绝对依附主刑？",
+        "visible": "已知刑种名称：附加刑。判断依据暂时隐藏。",
+        "options": [
+          {
+            "id": "law",
+            "text": "法条对适用方式的规定"
+          },
+          {
+            "id": "name",
+            "text": "只凭名称中的“附加”"
+          }
+        ],
+        "answer": "law"
+      },
+      {
+        "id": "conclusion",
+        "prompt": "第34条明确允许独立适用，应得出哪项结论？",
+        "visible": "规则已知；请补上结论。",
+        "options": [
+          {
+            "id": "possible",
+            "text": "不能断言附加刑永远必须与主刑同时适用"
+          },
+          {
+            "id": "always",
+            "text": "任何案件都可以不考虑其他法律条件"
+          }
+        ],
+        "answer": "possible"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "p3.diagnostic",
+      "revision": 1,
+      "purpose": "diagnostic",
+      "prompt": "仅凭“附加刑”三字，能否断定它在任何情形都必须与主刑同时适用？",
+      "options": [
+        {
+          "id": "0",
+          "text": "能，名称已决定适用方式"
+        },
+        {
+          "id": "1",
+          "text": "不能，应依法律规定判断"
+        },
+        {
+          "id": "2",
+          "text": "能，凡刑罚都必须合并适用"
+        }
+      ],
+      "answer": "1",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.train.1",
+      "revision": 1,
+      "purpose": "training",
+      "prompt": "整理笔记时，是否应保留“附加刑也可以独立适用”这条一般规则？",
+      "options": [
+        {
+          "id": "0",
+          "text": "应保留，符合法条规定"
+        },
+        {
+          "id": "1",
+          "text": "应删除，附加就必须依附"
+        },
+        {
+          "id": "2",
+          "text": "改成附加刑不属于刑罚"
+        }
+      ],
+      "answer": "0",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.train.2",
+      "revision": 1,
+      "purpose": "training",
+      "prompt": "某判断题声称“没有同时判主刑，就绝不可能适用附加刑”。只看这项一般断言，应如何判断？",
+      "options": [
+        {
+          "id": "0",
+          "text": "正确，所有附加刑都必须合并"
+        },
+        {
+          "id": "1",
+          "text": "缺少金额，不能讨论任何规则"
+        },
+        {
+          "id": "2",
+          "text": "错误，法条允许附加刑独立适用"
+        }
+      ],
+      "answer": "2",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.train.3",
+      "revision": 1,
+      "purpose": "training",
+      "prompt": "看到一份只涉及附加刑的判决摘要，能否仅因没有写主刑就断定违法？",
+      "options": [
+        {
+          "id": "0",
+          "text": "能，只能依附主刑"
+        },
+        {
+          "id": "1",
+          "text": "不能仅据这一点；还需结合具体法律条件"
+        },
+        {
+          "id": "2",
+          "text": "能，附加刑不能出现在判决中"
+        }
+      ],
+      "answer": "1",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.review.1",
+      "revision": 1,
+      "purpose": "training",
+      "prompt": "比较“可以独立适用”与“任何案件都可以随意单处附加刑”，哪项理解合理？",
+      "options": [
+        {
+          "id": "0",
+          "text": "二者完全等价"
+        },
+        {
+          "id": "1",
+          "text": "后者范围更大，不能由第34条一般规则推出"
+        },
+        {
+          "id": "2",
+          "text": "前者违反第34条"
+        }
+      ],
+      "answer": "1",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.review.2",
+      "revision": 1,
+      "purpose": "training",
+      "prompt": "有人把附加刑理解成“永远只能附加在主刑之后”。应怎样修正？",
+      "options": [
+        {
+          "id": "0",
+          "text": "补上法律允许独立适用的情形"
+        },
+        {
+          "id": "1",
+          "text": "保持不变，名称比法条重要"
+        },
+        {
+          "id": "2",
+          "text": "删去所有刑罚分类"
+        }
+      ],
+      "answer": "0",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.probe.7",
+      "revision": 1,
+      "purpose": "routine_probe",
+      "prompt": "规则卡写着“附加刑必须与主刑同时出现”。这张卡最需要改正哪一点？",
+      "options": [
+        {
+          "id": "0",
+          "text": "去掉必须同时出现这一绝对限制"
+        },
+        {
+          "id": "1",
+          "text": "只调整字体，无须改规则"
+        },
+        {
+          "id": "2",
+          "text": "改成刑罚不能独立适用"
+        }
+      ],
+      "answer": "0",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    },
+    {
+      "id": "p3.probe.28",
+      "revision": 1,
+      "purpose": "routine_probe",
+      "prompt": "只知道某刑种属于附加刑，足以排除它依法独立适用的可能吗？",
+      "options": [
+        {
+          "id": "0",
+          "text": "足以，分类名称就是限制"
+        },
+        {
+          "id": "1",
+          "text": "不能，仍须按法律规定判断"
+        },
+        {
+          "id": "2",
+          "text": "足以，只要未写主刑就排除"
+        }
+      ],
+      "answer": "1",
+      "reasonPrompt": "哪条依据能支持判断？",
+      "reasons": [
+        {
+          "id": "law",
+          "text": "刑法第三十四条明确：附加刑也可以独立适用。"
+        },
+        {
+          "id": "name",
+          "text": "仅凭“附加”这个名称，就能断定必须依附主刑。"
+        },
+        {
+          "id": "all",
+          "text": "只要涉及刑罚，就不需要区分适用条件。"
+        }
+      ],
+      "reasonAnswer": "law",
+      "explanation": "“附加刑”是刑种分类名称，不能由名称推出必须同时有主刑。第34条允许独立适用；具体案件仍须满足相应法律规定。",
+      "sourceId": "samr.criminal-law.article34"
+    }
+  ]
+}

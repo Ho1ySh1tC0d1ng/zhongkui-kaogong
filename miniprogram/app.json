@@ -1,1 +1,1 @@
-{"pages":["pages/index/index"],"window":{"navigationBarTitleText":"钟馗考公","navigationBarBackgroundColor":"#f5efdf","navigationBarTextStyle":"black","backgroundColor":"#f5efdf"},"sitemapLocation":"sitemap.json"}
+{"pages":["pages/index/index","pages/pilot/pilot"],"window":{"navigationBarTitleText":"钟馗考公","navigationBarBackgroundColor":"#f5efdf","navigationBarTextStyle":"black","backgroundColor":"#f5efdf"},"sitemapLocation":"sitemap.json"}

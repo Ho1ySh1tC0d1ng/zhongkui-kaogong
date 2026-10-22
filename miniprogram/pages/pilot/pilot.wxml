@@ -1,0 +1,33 @@
+<view class="pilot-root" data-stage="{{v.stage}}" data-connected="{{connected}}" data-day="{{v.serverDay}}">
+ <view class="eyebrow">钟馗考公 · 单知识点竖切</view>
+ <view class="hero"><image src="/assets/zhongkui.svg" mode="aspectFit" class="zhongkui"/><view><text class="headline">修习有章，辨惑有据。</text><text class="muted">少些输入，认真辨析。</text></view></view>
+ <view class="notice">内部试用 · 联调身份，非正式微信登录。所有学习内容免费。</view>
+ <view class="notice error" wx:if="{{notice}}">{{notice}}</view>
+ <button wx:if="{{!connected}}" class="primary" bindtap="connect" data-action="connect" disabled="{{busy}}">{{busy?'正在确认…':'连接本机联调账号'}}</button>
+ <button wx:if="{{!connected && v}}" bindtap="restore" data-action="restore" disabled="{{busy}}">恢复联网，查询已确认进度</button>
+ <view wx:if="{{v}}">
+  <view class="timer"><text>◷ {{timerPaused?'已暂停':timerText}} · 只累计前台修习</text><button bindtap="pauseTimer">{{timerPaused?'继续':'暂停'}}</button></view>
+  <view class="chapter">法律常识 · {{v.title}}</view>
+  <view class="paper">
+   <view wx:if="{{v.stage==='ready' || v.stage==='summary' || v.stage==='deferred'}}">
+    <text class="heading">{{v.stage==='deferred'?'今日先收笺，明日再辨。':v.stage==='summary'?'本次作答已确认。':'先诊断，再选择学习路径。'}}</text>
+    <text wx:if="{{v.stage==='deferred'}}">仅一个知识点，暂时没有足够的其他知识点供穿插。本轮补学后保留次日复测，不立即刷题冒充独立修复。</text>
+    <text wx:if="{{v.progress}}" class="saved">下次复习：{{v.progress.due}} · 间隔阶段 {{v.progress.step}}</text>
+    <button class="primary" data-type="{{v.progress && v.progress.due<=v.serverDay?'startReview':'start'}}" data-action="start" bindtap="act" disabled="{{busy || !connected}}">{{v.progress && v.progress.due<=v.serverDay?'开始到期复习':v.progress?'自由温习 · 不延长间隔':'开始简短诊断'}}</button>
+    <button wx:if="{{v.progress}}" data-type="startProbe" bindtap="act" disabled="{{busy || !connected}}">查询到期未曝光变式</button>
+   </view>
+   <view wx:elif="{{v.stage==='think'}}"><text class="heading">{{v.prompt}}</text><text>先在心里尝试结论和一条理由，想好即可作答。</text><button class="primary" data-type="reveal" data-action="reveal" bindtap="act" disabled="{{busy || !connected}}">去作答</button><button data-type="learn" data-action="learn" bindtap="act" disabled="{{busy || !connected}}">没想起，先学习</button><text class="muted saved">不强制等待；点击不代表系统确认你已经默想。</text></view>
+   <view wx:elif="{{v.stage==='conclusion' || v.stage==='reason'}}">
+    <text class="heading">{{v.stage==='reason'?'再判断依据':'先作结论'}}</text><text>{{v.prompt}}</text>
+    <view wx:if="{{v.stage==='conclusion'}}"><button wx:for="{{v.options}}" wx:key="id" class="choice {{selected===item.id?'picked':''}}" data-id="{{item.id}}" data-action="option" bindtap="choose" disabled="{{busy || !connected}}">{{item.text}}</button><button class="primary" data-type="conclusion" data-action="submit" bindtap="act" disabled="{{selected===null || busy || !connected}}">选好了，判断依据</button></view>
+    <view wx:else><text class="muted saved">结论已锁定；两项提交后统一揭晓。</text><text>{{v.reasonPrompt}}</text><button wx:for="{{v.reasons}}" wx:key="id" class="choice {{selected===item.id?'picked':''}}" data-id="{{item.id}}" data-action="option" bindtap="choose" disabled="{{busy || !connected}}">{{item.text}}</button><button class="primary" data-type="reason" data-action="submit" bindtap="act" disabled="{{selected===null || busy || !connected}}">提交判断</button></view>
+   </view>
+   <view wx:elif="{{v.stage==='example'}}"><text class="heading">看清判断的四步</text><text class="label">事实</text><text>{{v.example.facts}}</text><text class="label">决定条件</text><text>{{v.example.condition}}</text><text class="label">规则</text><text>{{v.example.rule}}</text><text class="label">结论</text><text>{{v.example.conclusion}}</text><text class="muted saved">引导学习，不计独立成功。</text><button class="primary" data-type="next" data-action="next" bindtap="act" disabled="{{busy || !connected}}">比较两个案例</button></view>
+   <view wx:elif="{{v.stage==='compare' || v.stage==='fade'}}"><text class="heading">{{v.stage==='compare'?'案例对比':'提示渐隐'}} · {{v.materialStep}} / 2</text><view wx:if="{{v.stage==='compare'}}"><view class="case"><text class="label">案例甲</text><text>{{v.material.left}}</text></view><view class="case"><text class="label">案例乙</text><text>{{v.material.right}}</text></view></view><view wx:else class="hidden-block">{{v.material.visible}}</view><text class="saved">{{v.material.question || v.material.prompt}}</text><button wx:for="{{v.material.options}}" wx:key="id" class="choice {{selected===item.id?'picked':''}}" data-id="{{item.id}}" data-action="option" bindtap="choose" disabled="{{busy || !connected || v.materialFeedback}}">{{item.text}}</button><view wx:if="{{v.materialFeedback}}"><text class="label">{{v.materialFeedback.correct?'本步正确':'回到关键条件'}}</text><text>{{v.materialFeedback.explanation}}</text><button class="primary" data-type="next" data-action="next" bindtap="act" disabled="{{busy || !connected}}">继续</button></view><button wx:else class="primary" data-type="materialAnswer" data-action="submit" bindtap="act" disabled="{{selected===null || busy || !connected}}">核对本步</button></view>
+   <view wx:elif="{{v.stage==='feedback'}}"><text class="heading">{{v.feedback.qualified?'本次判断有据。':'回到决定条件。'}}</text><text class="saved">结论：{{v.feedback.conclusionCorrect?'正确':'需纠正'}} · 依据：{{v.feedback.reasonCorrect?'正确':'需纠正'}}</text><text class="saved">{{v.feedback.explanation}}</text><text class="muted saved">{{v.feedback.scheduleAdvanced?'合格跨日首答，已推进间隔。':'同日修复、辅助与自由温习不推进间隔。'}}</text><button class="primary" data-type="next" data-action="next" bindtap="act" disabled="{{busy || !connected}}">{{v.feedback.qualified?'查看复习安排':'补充理解'}}</button></view>
+  </view>
+  <button bindtap="toggleSource" data-action="source">{{sourceOpen?'收起':'查看'}}原文与版本</button><view wx:if="{{sourceOpen}}" class="paper"><text>{{v.source.title}}</text><text class="saved">{{v.source.quote}}</text><text class="muted saved">{{v.source.locator}} · 内容版本 {{v.contentRevision}}</text><text class="source-url">{{v.source.url}}</text></view>
+  <button bindtap="toggleRecords" data-action="records">{{recordsOpen?'收起':'查看'}}本次联调记录（{{v.events.length}}）</button><view wx:if="{{recordsOpen}}"><text wx:if="{{v.invalidatedEventIds.length}}" class="notice">内容实质修订：{{v.invalidatedEventIds.length}} 条旧事实归档，不作为新版掌握证据。</text><view class="record" wx:for="{{v.events}}" wx:key="id"><text>{{item.day}} · {{item.purpose}} · {{item.evidence}} · 语义版本 {{item.semanticRevision}}</text><text>{{item.assisted?'辅助学习':item.qualified?'双项正确':'需继续修习'}}{{item.scheduleAdvanced?' · 已推进间隔':''}}</text></view><text class="muted">点击辨析不等同自由回忆；当前联调日期与自动化快进不能证明长期收益。</text></view>
+ </view>
+ <view wx:else class="paper"><text class="heading">先连接，再开始修习。</text><text>电脑启动本机服务，并在审核页本人确认内容后，即可在开发者工具体验。此竖切保留原三关原型和记录。</text><text class="muted saved">http://127.0.0.1:8781/admin</text></view>
+</view>

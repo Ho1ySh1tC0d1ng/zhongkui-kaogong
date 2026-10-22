@@ -1,59 +1,55 @@
 <view class="container">
-  <text class="title">钟馗考公 · 修习手札</text>
-  <text class="muted">{{today}} · LV.{{level}} · {{xp}} XP · 本机保存</text>
-  <view class="row tabs"><button data-tab="map" bindtap="navigate">地图</button><button data-tab="review" bindtap="navigate">复习</button><button data-tab="validation" bindtap="navigate">长期验证</button><button data-tab="record" bindtap="navigate">记录</button></view>
-  <view wx:if="{{notice}}" class="notice">{{notice}}</view>
-  <button wx:if="{{hasSession && tab !== 'study'}}" class="primary" data-tab="study" bindtap="navigate">继续未完成修习</button>
-  <view wx:if="{{tab === 'map'}}">
-    <text class="heading">识破混淆，一关一得。</text><text>每天约 10 分钟：先温习到期知识，再学新内容，最后记录纠错。</text>
-    <view class="card" wx:for="{{lessons}}" wx:key="id"><text class="heading">{{item.id}} · {{item.name}}</text><text>{{item.description}}</text><button class="primary" disabled="{{item.locked}}" data-id="{{item.id}}" bindtap="lesson">{{item.locked ? '完成前关解锁' : item.done ? '重新修习' : '进入修习'}}</button></view>
-    <text class="muted">原创练习 · 教研待复核。当前免费开放三关九个易混点。经验记录投入，不代表记忆能力。</text>
-  </view>
-  <view wx:elif="{{tab === 'study'}}">
-    <view wx:if="{{!session}}" class="card">请从地图或复习开始。</view>
-    <view wx:elif="{{session.stage === 'learn'}}">
-      <text class="heading">先理解知识，再合上资料回忆</text>
-      <view class="card" wx:for="{{learning}}" wx:key="id"><text class="heading">{{item.title}}</text><text>{{item.summary}}</text><text class="muted saved">依据：{{item.source.name}} · {{item.source.url}}</text></view>
-      <button class="primary" bindtap="begin">合上知识卡，开始回忆</button>
+ <button bindtap="openPilot">新：单知识点 · 国风书笺联网竖切</button>
+ <text class="title">钟馗考公 · 修习手札</text><text class="muted">{{today}} · LV.{{level}} · {{xp}} XP · 本机保存</text>
+ <view class="row tabs"><button data-tab="map" data-action="navigate" bindtap="navigate">地图</button><button data-tab="review" data-action="navigate" bindtap="navigate">复习</button><button data-tab="validation" data-action="navigate" bindtap="navigate">长期验证</button><button data-tab="record" data-action="navigate" bindtap="navigate">记录</button></view>
+ <view wx:if="{{notice}}" class="notice">{{notice}}</view><view wx:if="{{migrationNotice}}" class="notice">{{migrationNotice}}</view>
+ <button wx:if="{{hasSession && tab !== 'study'}}" class="primary" data-tab="study" data-action="navigate" bindtap="navigate">继续未完成修习</button>
+ <view wx:if="{{tab === 'map'}}">
+  <text class="heading">少些输入，认真辨析。</text><text>先回想，再点击结论与依据。每天先温习到期知识，再学新内容；无需填写学习日志。</text>
+  <button wx:if="{{due}}" class="primary" data-action="review" bindtap="review">先复习今日 {{due}} 项</button>
+  <button wx:if="{{metrics.probeDue}}" data-action="routine" bindtap="routine">未见变式抽检 · 每次最多 3 项</button>
+  <view class="card" wx:for="{{lessons}}" wx:key="id"><text class="heading">{{item.id}} · {{item.name}}</text><text>{{item.description}}</text><button class="primary" disabled="{{item.locked}}" data-id="{{item.id}}" data-action="lesson" bindtap="lesson">{{item.locked ? '完成前关解锁' : item.done ? '重新修习' : '进入修习'}}</button></view>
+  <text class="muted">原创练习 · 教研待复核。三关九项；经验记录投入，不代表记忆力。</text>
+ </view>
+ <view wx:elif="{{tab === 'study'}}">
+  <view wx:if="{{!session}}" class="card">请从地图或复习开始。</view>
+  <view wx:elif="{{session.stage === 'learn'}}"><text class="heading">先理解区别，再合上资料</text><view class="card" wx:for="{{learning}}" wx:key="id"><text class="heading">{{item.title}}</text><text>{{item.summary}}</text><text class="muted saved">依据：{{item.source.name}} · {{item.source.url}}</text></view><button class="primary" data-action="begin" bindtap="begin">合上知识卡，开始辨析</button></view>
+  <view wx:elif="{{session.stage === 'result'}}" class="card"><text class="heading">本轮完成 · +{{session.reward}} XP</text><text>{{session.kind === 'routine' ? '未见变式成绩已记录。正常复习仍会继续；这不是停止复习后的遗忘测验。' : session.kind === 'holdout' ? '留出测验已记录。合格样本、额外接触与实际延迟分别显示。' : '刚刚答对只表示本次表现；跨日再答才提供新的证据。'}}</text><button data-tab="review" data-action="navigate" bindtap="navigate">查看复习安排</button><button data-tab="validation" data-action="navigate" bindtap="navigate">查看长期记录</button></view>
+  <view wx:else class="card">
+   <text class="muted">{{session.kind === 'routine' ? '未见变式抽检 · 正常复习中' : session.kind === 'holdout' ? '自愿留出测验' : '日常辨析'}} · {{point.title}}</text>
+   <view wx:if="{{session.stage === 'think'}}"><text class="heading">{{prompt}}</text><text>先在心里说出判断和一条理由，想好后即可作答。</text><text class="muted saved">不强制等待；“去作答”不代表系统确认你已经回忆。</text><button class="primary" data-action="reveal" bindtap="reveal">去作答</button><button data-action="skip" bindtap="skip">没想起，先学习</button></view>
+   <view wx:else>
+    <text class="heading">{{question.prompt}}</text>
+    <button wx:for="{{question.options}}" wx:key="index" data-index="{{item.index}}" data-action="conclusion" bindtap="conclusion" disabled="{{session.stage !== 'conclusion'}}" class="{{session.feedback ? (item.index === session.feedback.correctConclusion ? 'option-correct' : item.index === session.conclusion ? 'option-wrong' : '') : item.index === session.conclusion ? 'option-picked' : ''}}">{{session.feedback && item.index === session.feedback.correctConclusion ? '✓ 正确：' : ''}}{{item.label}}</button>
+    <view wx:if="{{session.stage === 'reason' || session.stage === 'feedback'}}">
+     <text class="heading">{{reason.prompt}}</text><text wx:if="{{session.stage === 'reason'}}" class="muted">结论与依据全部提交后，统一揭晓。</text>
+     <button wx:for="{{reason.options}}" wx:key="index" data-index="{{item.index}}" data-action="reason" bindtap="reason" disabled="{{session.stage === 'feedback'}}" class="{{session.feedback ? (item.index === session.feedback.correctReason ? 'option-correct' : item.index === session.feedback.reasonIndex ? 'option-wrong' : '') : ''}}">{{session.feedback && item.index === session.feedback.correctReason ? '✓ 正确依据：' : ''}}{{item.label}}</button>
     </view>
-    <view wx:elif="{{session.stage === 'result'}}" class="card"><text class="heading">本轮完成 · +{{session.reward}} XP</text><text>刚刚答对不代表长期记住。下一次到期复习会继续检验。</text><button data-tab="review" bindtap="navigate">查看复习安排</button><button data-tab="validation" bindtap="navigate">安排长期验证</button></view>
-    <view wx:elif="{{session.stage === 'assess-grade'}}" class="card">
-      <text class="heading">整批已答完，现在逐项自评</text><text class="saved">原始回忆：{{gradingDraft.text}}</text><text wx:for="{{criteria}}" wx:key="*this" class="saved">{{item}}</text>
-      <view class="row"><button data-score="0" bindtap="grade">0 · 未记住</button><button data-score="1" bindtap="grade">1 · 部分</button><button data-score="2" bindtap="grade">2 · 完整</button></view><text class="muted">学习者自评，不作为客观提分或因果效果证明。</text>
-    </view>
-    <view wx:elif="{{session.stage === 'battle'}}" class="card">
-      <text class="heading">{{session.kind === 'assessment' ? '独立延迟检验' : '主动回忆'}} · {{point.title}}</text>
-      <view wx:if="{{!session.recall}}">
-        <text>{{prompt}}</text><textarea maxlength="3000" value="{{session.draft}}" data-field="draft" bindinput="input" placeholder="先写判断和理由；想不起可如实写明。" />
-        <text class="muted">答前信心</text><view class="row"><button wx:for="{{confidences}}" wx:key="value" class="{{session.confidence === item.value ? 'selected' : ''}}" data-value="{{item.value}}" bindtap="confidence">{{item.label}}</button></view>
-        <button class="primary" bindtap="recall">{{session.kind === 'assessment' ? '提交回忆（整批完成后揭晓）' : '锁定回忆，揭晓选项'}}</button>
-        <button wx:if="{{session.kind !== 'assessment' && !session.hinted}}" bindtap="hint">需要提示</button><text wx:if="{{session.hinted}}" class="saved">{{point.hint}}（本次不能记为独立正确）</text>
-      </view>
-      <view wx:else>
-        <text class="saved">原始回忆：{{session.recall.text}}</text><text class="heading">{{question.prompt}}</text>
-        <button wx:for="{{question.options}}" wx:key="index" disabled="{{!!session.feedback}}" data-index="{{item.index}}" bindtap="answer">{{item.label}}</button>
-        <view wx:if="{{session.feedback}}">
-          <text class="heading">{{session.feedback.correct ? '选项正确，仍需对照回忆' : '选项错误，请修正理解'}}</text><text>{{question.explanation}}</text>
-          <text wx:for="{{criteria}}" wx:key="*this" class="saved">{{item}}</text>
-          <view wx:if="{{!session.feedback.graded}}"><textarea value="{{session.correctionDraft}}" maxlength="3000" data-field="correctionDraft" bindinput="input" placeholder="未完整回忆时必填：哪里错了？正确区别是什么？" /><view class="row"><button data-score="0" bindtap="grade">0 · 未记住</button><button data-score="1" bindtap="grade">1 · 部分</button><button data-score="2" disabled="{{!canFull}}" bindtap="grade">2 · 独立完整</button></view></view>
-          <view wx:else><text class="saved">{{session.feedback.qualified ? '独立完整：本项通过' : '已保存纠错，本项稍后补练'}}</text><button class="primary" bindtap="next">继续</button></view>
-        </view>
-      </view>
-    </view>
+    <view wx:if="{{session.stage === 'feedback'}}"><text class="heading">{{session.feedback.label}}</text><text class="saved">{{session.feedback.explanation}}</text><text class="saved">区别依据：{{session.feedback.reasonExplanation}}</text><text class="muted">依据：{{point.source.name}}</text><text class="saved">{{session.kind === 'routine' || session.kind === 'holdout' ? '只记录此次首答，后续按正常复习纠错，不重复刷本次测验成绩。' : session.feedback.qualified ? (session.feedback.scheduleAdvanced ? '跨日首次合格：复习间隔已推进。' : '本次合格；同日修复与自由温习不延长复习间隔。') : '已保存错在结论还是依据；继续后换题补练，次日再访。'}}</text><button class="primary" data-action="next" bindtap="next">{{session.kind === 'routine' || session.kind === 'holdout' ? '保存并继续' : '继续辨析'}}</button></view>
+   </view>
   </view>
-  <view wx:elif="{{tab === 'review'}}">
-    <view class="card"><text class="heading">今日到期 {{due}} 项</text><text>首次翌日复习，合格跨日回忆后按 3、7、14 天安排；错题次日再来。同日重练不会延长间隔。</text><button class="primary" disabled="{{!due}}" bindtap="review">开始到期复习</button><button data-practice="yes" bindtap="review">自由温习（记录接触，不推进间隔）</button></view>
-    <view class="card" wx:for="{{progress}}" wx:key="id"><text class="heading">{{item.title}}</text><text>{{item.held ? '独立验证留出中，暂停日常复习' : '下次复习：' + item.due}} · 错误 {{item.mistakes}} 次</text></view>
+ </view>
+ <view wx:elif="{{tab === 'review'}}">
+  <view class="card"><text class="heading">今日到期 {{due}} 项</text><text>先复习旧知识。结论与依据都正确，且满足跨日条件，才推进 3／7／14 天间隔；出错次日再访。</text><button class="primary" disabled="{{!due}}" data-action="review" bindtap="review">开始今日复习</button><button data-practice="yes" data-action="review" bindtap="review">自由温习 · 不延长间隔</button></view>
+  <view class="card" wx:for="{{progress}}" wx:key="id"><text class="heading">{{item.title}}</text><text>{{item.held ? '自愿留出中，暂缓复习' : '下次：' + item.due}} · 错误 {{item.mistakes}} 次</text></view>
+ </view>
+ <view wx:elif="{{tab === 'validation'}}">
+  <text class="heading">正常复习，也能检查新情境。</text><text>默认在学习约 7／28 天后安排少量未见变式；不暂停正常复习。每项只记录首次作答，题池用完后不冒充未见题。</text>
+  <view class="card"><text class="heading">未见变式 · {{metrics.probeCorrect}} / {{metrics.probeTotal}} 项双项正确</text><text>结论正确 {{metrics.probeConclusion}} · 依据正确 {{metrics.probeReason}}</text><text class="saved">到期待测 {{metrics.probeDue}} 项 · 每次最多 3 项</text><button class="primary" disabled="{{!metrics.probeDue}}" data-action="routine" bindtap="routine">开始少量抽检</button><text class="muted">这是正常复习中的辨析表现，含选择识别成分；不能证明默想或自由回忆，也不能归因为本方案带来的提升。</text></view>
+  <view class="card"><text>跨日复习首答：{{metrics.reviewCorrect}} / {{metrics.reviewTotal}} 项双项正确</text><text class="saved">后续再错 {{metrics.recurrence}} 次 · 总学习约 {{studyMinutes}} 分钟</text><text class="muted">另有到期未完成 {{due}} 项；不把漏做排除后只报好成绩。</text></view>
+  <view class="card" wx:for="{{checks}}" wx:key="id"><text class="heading">{{item.title}} · 目标第 {{item.milestone}} 天</text><text>{{item.day}} · {{item.qualified ? '双项正确' : '需继续复习'}}</text><text class="saved">距首次学习 {{item.daysSinceFirst}} 天 · 距最近接触 {{item.daysSinceExposure}} 天 · 此前练习 {{item.practiceCount}} 次</text></view>
+  <button data-action="toggleExperiment" bindtap="toggleExperiment">{{experimentsExpanded ? '收起自愿留出实验' : '可选：了解 7／28 天留出实验'}}</button>
+  <view wx:if="{{experimentsExpanded}}" class="experiment">
+   <view class="notice">仅主动确认后暂停选中知识点的复习；不影响其他项目。额外接触与逾期会单独记录，取消后恢复复习。备考日常无需开启。</view>
+   <text>待测 {{metrics.holdoutPending}} · 合格样本 {{metrics.holdoutClean}} · 双项正确 {{metrics.holdoutCorrect}} · 取消 {{metrics.holdoutCancelled}}</text>
+   <view class="card" wx:for="{{candidates}}" wx:key="id"><text>{{item.title}}</text><view class="row"><button data-id="{{item.id}}" data-delay="7" data-action="enroll" bindtap="enroll">自愿留出 7 天</button><button data-id="{{item.id}}" data-delay="28" data-action="enroll" bindtap="enroll">自愿留出 28 天</button></view></view>
+   <view class="card" wx:for="{{holdouts}}" wx:key="id"><text class="heading">{{item.title}} · {{item.delay}} 天 · {{item.statusLabel}}</text><text>计划 {{item.due}}{{item.contaminated ? ' · 有额外接触' : ''}}</text><text wx:if="{{item.status === 'complete'}}" class="saved">实际延迟 {{item.actualDelay}} 天 · {{item.clean ? '合格样本' : '非合格样本'}} · {{item.qualified ? '双项正确' : '需复习'}}</text><button wx:if="{{item.status === 'pending'}}" data-id="{{item.pointId}}" data-action="exposure" bindtap="exposure">我在别处接触过此项</button><button wx:if="{{item.status === 'pending'}}" disabled="{{!item.canStart}}" class="primary" data-id="{{item.id}}" data-action="assess" bindtap="assess">开始到期检验</button><button wx:if="{{item.status === 'pending'}}" data-id="{{item.id}}" data-action="cancel" bindtap="cancel">取消留出，恢复复习</button></view>
   </view>
-  <view wx:elif="{{tab === 'validation'}}">
-    <text class="heading">真正隔日，再检验是否记住</text><text>选择已学项目留出 7 或 28 天。留出期间暂停日常复习；若额外接触请如实标记。整批先答后揭晓。提前、逾期、额外接触与版本变化不计合格样本。</text>
-    <view class="card"><text>真实计划 {{summary.planned}} · 已测 {{summary.tested}} · 合格样本 {{summary.clean}} · 完整回忆 {{summary.correct}}</text><text class="muted saved">当前为自评记录。样本少或没有基线、对照时，不能据此判断方案带来的改善。</text></view>
-    <view class="card" wx:for="{{candidates}}" wx:key="id"><text>{{item.title}}</text><view class="row"><button data-id="{{item.id}}" data-delay="7" bindtap="enroll">留出 7 天</button><button data-id="{{item.id}}" data-delay="28" bindtap="enroll">留出 28 天</button></view></view>
-    <view class="card" wx:for="{{batches}}" wx:key="id"><text class="heading">{{item.id}} · {{item.delay}} 天</text><view wx:for="{{item.tasks}}" wx:for-item="task" wx:key="pointId" class="point"><text>{{task.title}} · {{task.due}} · {{task.status}}{{task.contaminated ? ' · 有额外接触' : ''}}</text><text wx:if="{{task.status === 'complete'}}" class="saved">自评 {{task.score}}/2 · 实际间隔 {{task.actualDelay}} 天 · {{task.clean ? '合格样本' : '非合格样本'}}</text><button wx:if="{{task.status === 'pending'}}" data-id="{{task.pointId}}" bindtap="exposure">我在别处接触过此项</button></view><button class="primary" disabled="{{!item.canStart}}" data-id="{{item.id}}" bindtap="assess">开始到期检验</button><button data-id="{{item.id}}" bindtap="cancel">取消剩余留出，恢复复习</button></view>
-  </view>
-  <view wx:elif="{{tab === 'record'}}">
-    <text class="heading">已完成 {{completed}} / 3 关</text><button bindtap="exportRecord">复制完整 JSON 记录</button><text class="muted">网页与小程序分别保存记录。下方显示最近 30 次作答，复制包含全部保留记录。</text>
-    <view class="card" wx:for="{{history}}" wx:key="recordId"><text>{{item.day}} · {{item.pointId}} · 自评 {{item.score}}/2</text><text class="saved">回忆：{{item.recall}}</text><text wx:if="{{item.correction}}" class="saved">纠错：{{item.correction}}</text></view><button bindtap="reset">清空本机学习记录</button>
-  </view>
-  <button bindtap="privacy">数据与隐私说明</button>
+ </view>
+ <view wx:elif="{{tab === 'record'}}">
+  <text class="heading">已完成 {{completed}} / 3 关</text><button data-action="exportRecord" bindtap="exportRecord">复制完整 JSON 记录</button><text class="muted">展示最近 30 次点击作答；旧版 {{legacyCount}} 条文字记录仅归档导出，不混入新版成绩。</text>
+  <view class="card" wx:for="{{history}}" wx:key="id"><text class="heading">{{item.title}} · {{item.day}}</text><text>结论：{{item.conclusionCorrect ? '正确' : '未正确'}} · 依据：{{item.reasonCorrect ? '正确' : '未正确'}}{{item.assisted ? ' · 先学习' : ''}}</text><text class="saved">所选依据：{{item.chosenReason}}</text><text class="muted">{{item.firstAttempt ? '本轮首答' : '同轮补练'}} · {{item.scheduleAdvanced ? '已推进间隔' : '未推进间隔'}}</text></view>
+  <button data-action="reset" bindtap="reset">清空本机学习记录</button>
+ </view>
+ <button data-action="privacy" bindtap="privacy">数据与隐私说明</button>
 </view>
